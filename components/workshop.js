@@ -1,8 +1,8 @@
 import NextLink from 'next/link'
-import { Heading, Box, Image, Link, Badge } from '@chakra-ui/react'
+import { Heading, Box, Link, Badge, Text } from '@chakra-ui/react'
 import { ChevronRightIcon } from '@chakra-ui/icons'
 
-export const Title = ({ children }) => (
+export const Title = ({ children, workshop }) => (
     <Box>
         <Link as={NextLink} href="/workshops">
             Workshops
@@ -11,9 +11,15 @@ export const Title = ({ children }) => (
             {' '}
             <ChevronRightIcon />{' '}
         </span>
-        <Heading display="inline-block" as="h3" fontSize={20} mb={4}>
-            {children}
+        <Heading display="inline-block" as="h3" fontSize={20} mb={workshop ? 1 : 4}>
+            {workshop?.title ?? children}
         </Heading>
+        {workshop && (
+            <Text fontSize="sm" mb={4}>
+                <Text as="span" fontWeight="semibold">Hosted by</Text>{' '}
+                {workshop.presenters}
+            </Text>
+        )}
     </Box>
 )
 

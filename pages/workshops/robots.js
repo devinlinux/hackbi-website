@@ -1,18 +1,16 @@
 import {
     Container,
-    Badge,
 } from '@chakra-ui/react'
 import Layout from "../../components/layouts/article";
 import { Title } from '../../components/workshop'
 import Paragraph from '../../components/paragraph';
+import { workshopsById } from '../../lib/workshops'
 
 const EngineeringRobots = () => {
     return (
-        <Layout title="Engineering Robots">
+        <Layout title={workshopsById.robots.title}>
             <Container>
-                <Title>
-                    Engineering Robots <Badge>Nate DeGrandi | Matthias Borges</Badge>
-                </Title>
+                <Title workshop={workshopsById.robots} />
 
                 <Paragraph>
                     Engineering Robots combines mechanical design with electronics and programming to create dynamic, wheeled robots.

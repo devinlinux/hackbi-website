@@ -25,6 +25,9 @@ const TeamMember = ({ src, name, role, bio }) => {
                         width="200px"
                         height="200px"
                         borderRadius="full"
+                        flexShrink={0}
+                        objectFit="cover"
+                        objectPosition="center 35%"
                     />
                     <Stack
                         spacing={2}

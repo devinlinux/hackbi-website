@@ -1,20 +1,18 @@
 import {
     Container,
-    Badge,
     List,
     ListItem,
 } from '@chakra-ui/react'
 import Layout from "../../components/layouts/article";
 import { Title, Meta } from '../../components/workshop'
 import Paragraph from '../../components/paragraph';
+import { workshopsById } from '../../lib/workshops'
 
 const JavaSwingGraphics = () => {
     return (
-        <Layout title="Java Swing Graphics">
+        <Layout title={workshopsById.graphics.title}>
             <Container>
-                <Title>
-                    Java Swing Graphics <Badge>Patrick Costello | Dallas Dsouza</Badge>
-                </Title>
+                <Title workshop={workshopsById.graphics} />
 
                 <Paragraph>
                     Java Swing is a versatile toolkit for building graphical user interfaces (GUIs) in Java. Its rich set of components and robust

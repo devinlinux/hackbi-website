@@ -1,20 +1,18 @@
 import {
     Container,
-    Badge,
     List,
     ListItem,
 } from '@chakra-ui/react'
 import Layout from "../../components/layouts/article";
 import { Title, Meta } from '../../components/workshop'
 import Paragraph from '../../components/paragraph';
+import { workshopsById } from '../../lib/workshops'
 
 const Java = () => {
     return (
-        <Layout title="Java">
+        <Layout title={workshopsById.java.title}>
             <Container>
-                <Title>
-                    Java <Badge>Patrick Christmas | Joshua Rough</Badge>
-                </Title>
+                <Title workshop={workshopsById.java} />
 
                 <Paragraph>
                     Java is a versatile and widely-used programming language renowned for its portability, scalability,

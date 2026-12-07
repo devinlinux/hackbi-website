@@ -1,18 +1,16 @@
 import {
     Container,
-    Badge,
 } from '@chakra-ui/react'
 import Layout from "../../components/layouts/article";
 import { Title } from '../../components/workshop'
 import Paragraph from '../../components/paragraph';
+import { workshopsById } from '../../lib/workshops'
 
 const ComputerHardware = () => {
     return (
-        <Layout title="Computer Hardware">
+        <Layout title={workshopsById.hardware.title}>
             <Container>
-                <Title>
-                    Computer Hardware <Badge>Nate DeGrandi | Matthias Borges</Badge>
-                </Title>
+                <Title workshop={workshopsById.hardware} />
 
                 <Paragraph>
                     Computer hardware is the physical foundation of computing systems, encompassing everything from the central processing unit (CPU)

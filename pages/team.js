@@ -9,7 +9,7 @@ import AnimatedBox from '../components/animated-box'
 const Team = () => {
     const teamMembers = [
         {
-            src: "images/team/natepic2.jpg",
+            src: "images/team/icon.jpeg",
             name: "Nathaniel DeGrandi",
             role: "Co-Director",
             bio: "Hello! My name is Nate DeGrandi, and I am a Bishop Ireton senior. I will be helping you as HackBI X’s co-director! This is my fourth year attending HackBI and my second as part of the team. I cannot wait to make HackBI as awesome as possible! Outside of HackBI I enjoy walking, reading, basketball, circuit design, and listening to J. Cole. In college, I plan on majoring in electrical engineering somewhere with plenty of snow!"
@@ -45,7 +45,7 @@ const Team = () => {
             bio: "Hi everyone! I’m Ann, and I’m a junior here at Ireton. I am part of the Marketing/Outreach team for this year’s HackBI! This is the first time I’m doing anything involving HackBI, so I’m super excited to see what it’s all about. Other activities I’ve been involved in at school include SCA, Wind Ensemble, Asian Heritage Club, and Cheer! I am also very interested in the fields of biology and psychology. In my free time I love to do anything involving music and hanging out with friends! So excited to see everyone at the hackathon!"
         },
         {
-            src: "images/team/ianpic.jpeg",
+            src: "/images/team/ian.png",
             name: "Ian Hixson",
             role: "Design Team Member",
             bio: "Hi, I am Ian Hixson and am so excited to be working on photography of this event and giving insight for the marketing team. Although I am less a part of the event this year, I am still happy to help my Senior year!"
@@ -57,7 +57,7 @@ const Team = () => {
             bio: "Hi! I’m Samantha Corallo, and I’m a senior at Bishop Ireton. This is my first year doing HackBI, and I’m very excited to be involved with the Marketing/Outreach team! In my free time, I enjoy hanging out with my friends, listening to music, and baking."
         },
         {
-            src: "images/team/PatrickHackBIPhoto.jpg",
+            src: "/images/team/patrick.png",
             name: "Patrick Costello",
             role: "Admin Team Member",
             bio: "Hello, I am Patrick Costello and I'm a Junior at Bishop Ireton. This is my second-year staffing. I'm excited to work with everyone and have a great HackBI X!"
@@ -75,7 +75,7 @@ const Team = () => {
             bio: "Hello, I am John Giesey and I am a sophomore at Bishop Ireton. This is my first year on the Hack BI team, specifically the events team. I am also taking the stage crafts class, and I altar serve here at BI. I also have a band called Two Pounds of Ammo (though we have yet to actually record songs). I can also play cello, ukelele, and guitar. See you at Hack BI X!"
         },
         {
-            src: "images/team/amandapic.jpeg",
+            src: "/images/team/amanda.png",
             name: "Amanda Vergara",
             role: "Events Team Member",
             bio: "Hi! I’m Amanda Vergara and I’m a senior at Bishop Ireton. This is my 2nd year being on the team for HackBI and I couldn’t be more excited! I am part of the Middle School team, and we are so happy to meet all the participants. On the activities side, I love to listen to music (especially Olivia Dean and Clairo), hang out with my friends, go on walks, and am the President of the Hispanic Heritage Club. See you at HackBI X!"
@@ -123,13 +123,13 @@ const Team = () => {
             bio: "Hello, my name is Silvia Modu and I’m a senior on the Hack BI’s Logistics team. This will be my first year attending Hack BI, but I’m excited to be a part of the process. I love all things STEM and I’m good at coordinating events and writing emails. I’m looking forward to being a critical part of the team."
         },
         {
-            src: "images/team/yohannapic.jpeg",
+            src: "/images/team/yohanna.png",
             name: "Yohanna Girma",
             role: "Events Team Member",
             bio: "Hi, I'm Yohanna, and I'm a senior at Bishop Ireton. This is my first year being a part of HackBI, and I'm so excited to join the Events team! In my free time, I love to read, listen to music, and go on walks."
         },
         {
-            src: "images/team/noreenpic.jpeg",
+            src: "/images/team/noreen.png",
             name: "Noreen Njau",
             role: "Middle School Team Member",
             bio: "Hello, I’m Noreen Njau and I’m a senior at Bishop Ireton. This is my second year being on the Hack BI team, but my first year being a leader! I love to read during my free time as well as watch different 2000s shows. I plan on going to the Computer Science field, but not quite sure on the specifics of what part of the field since it is so broad. I am so excited to be head of the Middle School Group and cannot wait to meet the attendees. I hope it lives up to the hype and hope they will have an amazing time."
@@ -183,7 +183,7 @@ const Team = () => {
             bio: "Hello! My name is Davis Nguyen and I’m a senior at BI. This is my second year doing Hack BI and my first year on the team. I’m excited to be helping out the team this year with logistics. Besides that, I love music and anything related to music. Whether that’s listening to Paul McCartney, playing with the jazz band, or making music of my own."
         },
         {
-            src: "images/team/alanipic.jpeg",
+            src: "/images/team/alani.png",
             name: "Alani Henning",
             role: "Events Team Member",
             bio: "Hi! I’m Alani Henning, a high school student interested in neuroengineering, neuroscience, and technology. I participate in crew, track, and Model UN, and I enjoy challenging myself through academics, teamwork, and problem-solving opportunities like hackathons. I’m especially interested in how engineering and neuroscience can be combined to improve people’s lives through innovation and research. Outside of school, I enjoy language learning, traveling, and exploring new ideas in science and tech."

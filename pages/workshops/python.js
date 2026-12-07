@@ -1,20 +1,18 @@
 import {
     Container,
-    Badge,
     List,
     ListItem,
 } from '@chakra-ui/react'
 import Layout from "../../components/layouts/article";
 import { Title, Meta } from '../../components/workshop'
 import Paragraph from '../../components/paragraph';
+import { workshopsById } from '../../lib/workshops'
 
 const Python = () => {
     return (
-        <Layout title="Python">
+        <Layout title={workshopsById.python.title}>
             <Container>
-                <Title>
-                    Python <Badge>Bernadette Phan | Astrid Urman</Badge>
-                </Title>
+                <Title workshop={workshopsById.python} />
 
                 <Paragraph>
                     Python is a widely-used programming language known for its simplicity and ease of learning. While its straightforward syntax makes it

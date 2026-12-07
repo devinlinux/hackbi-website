@@ -1,6 +1,5 @@
 import {
     Container,
-    Badge,
     List,
     ListItem,
 } from '@chakra-ui/react'
@@ -13,7 +12,7 @@ const JavaScript = () => {
         <Layout title="WebDev - JavaScript">
             <Container>
                 <Title>
-                    WebDev - JavaScript <Badge>Mirabelle Brantley | Virginia Cheatham</Badge>
+                    WebDev - JavaScript
                 </Title>
 
                 <Paragraph>

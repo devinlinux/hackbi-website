@@ -1,20 +1,18 @@
 import {
     Container,
-    Badge,
     List,
     ListItem,
 } from '@chakra-ui/react'
 import Layout from "../../components/layouts/article";
 import { Title, Meta } from '../../components/workshop'
 import Paragraph from '../../components/paragraph';
+import { workshopsById } from '../../lib/workshops'
 
 const HTML = () => {
     return (
-        <Layout title="WebDev - HTML">
+        <Layout title={workshopsById.html.title}>
             <Container>
-                <Title>
-                    WebDev - HTML <Badge>Virginia Cheatham | Ian Hixson</Badge>
-                </Title>
+                <Title workshop={workshopsById.html} />
 
                 <Paragraph>
                     HTML (HyperText Markup Language) is the foundational language of the web, used for structuring and presenting content

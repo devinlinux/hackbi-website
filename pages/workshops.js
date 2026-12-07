@@ -1,155 +1,127 @@
 import {
-    Container,
     Box,
-    Center,
+    Container,
     Heading,
+    Link,
+    ListItem,
     SimpleGrid,
+    Stack,
     Table,
-    Thead,
     Tbody,
-    Tr,
-    Th,
     Td,
+    Text,
+    Th,
+    Thead,
+    Tr,
+    UnorderedList,
+    useColorModeValue,
 } from '@chakra-ui/react'
-import Layout from "../components/layouts/article"
-import AnimatedBox from '../components/animated-box'
+import NextLink from 'next/link'
+import Layout from '../components/layouts/article'
 import { WorkshopGridItem } from '../components/grid-item'
 
-// First commented line as reference in case you need to reuse 103 and 105
+import { rooms, schedule, workshops } from '../lib/workshops'
+
+const WorkshopLink = ({ workshop }) => (
+    <Link
+        as={NextLink}
+        href={`/workshops/${workshop.id}`}
+        color="inherit"
+        fontWeight="semibold"
+        textDecoration="underline"
+    >
+        {workshop.title}
+    </Link>
+)
+
 const Workshops = () => {
-    const items = [
-        // { id: 1, time: "1100-1200", room103: "", room105: "", room107: "", room111: "Creating a Dev Environment", room113: "Keynote", engineering: "" },
-        { id: 1, time: "1100-1200", room103: "", room105: "", room107: "", room111: "", room113: "", engineering: "", cafe: "VT Advanced Computing - Future Workforce (Dr. Jim Egenrieder)"},
-        { id: 2, time: "1300-1400", room103: "", room105: "", room107: "Unity", room111: "Python", room113: "", engineering: "Circuits", cafe: "MLH Hardware Table Open"},
-        { id: 3, time: "1415-1515", room103: "", room105: "", room107: "Java Graphics", room111: "HTML", room113: "AI/ML", engineering: "Robots", cafe: "MLH Hardware Table Open"},
-        { id: 4, time: "1700-1800", room103: "", room105: "", room107: "JavaScript", room111: "Java", room113: "Finch Robots", engineering: "", cafe: "Mentors and Team Hacking"},
-        { id: 5, time: "1900-2000", room103: "", room105: "", room107: "AWS", room111: "Hardware", room113: "MLH GitHub/Copilot", engineering: "", cafe: "Mentors and Team Hacking"},
-        { id: 6, time: "2000-0100", room103: "", room105: "", room107: "", room111: "", room113: "Quiet Hacking", engineering: "", cafe: "Mentors and Team Hacking"}
-    ]
+    const borderColor = useColorModeValue('blackAlpha.300', 'whiteAlpha.300')
+    const headingBackground = useColorModeValue('blackAlpha.100', 'whiteAlpha.100')
+    const mutedColor = useColorModeValue('blackAlpha.800', 'whiteAlpha.800')
 
     return (
         <Layout title="Workshops">
-            <Container maxW="container.lg">
-                <Heading as="h3" fontSize={20} mb={4}>
+            <Container maxW="container.xl" pb={8}>
+                <Heading as="h1" size="lg" mb={5} id="workshop-schedule">
                     Workshop Schedule
                 </Heading>
 
-                <Box padding={5} overflowX={{base: "auto", lg: "unset"}}>
-                    <Center>
-                        <Table size="sm" variant="striped">
-                            <Thead>
-                                <Tr>
-                                    <Th>Time</Th>
-                                    <Th>Room 107</Th>
-                                    <Th>Room 111</Th>
-                                    <Th>Room 113</Th>
-                                    <Th>Engineering Room</Th>
-                                    <Th>Murphy Hall (Cafe)</Th>
-                                </Tr>
-                            </Thead>
-                            <Tbody>
-                                {items.map((item) => (
-                                    <Tr key={item.id}>
-                                        <Td>{item.time}</Td>
-                                        <Td>{item.room107}</Td>
-                                        <Td>{item.room111}</Td>
-                                        <Td>{item.room113}</Td>
-                                        <Td>{item.engineering}</Td>
-                                        <Td>{item.cafe}</Td>
-                                    </Tr>
+                <Box
+                    display={{ base: 'none', lg: 'block' }}
+                    borderWidth={1}
+                    borderColor={borderColor}
+                    borderRadius="lg"
+                    overflow="hidden"
+                >
+                    <Table aria-labelledby="workshop-schedule" variant="simple" size="sm">
+                        <Thead bg={headingBackground}>
+                            <Tr>
+                                <Th scope="col" py={4}>Time</Th>
+                                {rooms.map(({ id, label }) => (
+                                    <Th key={id} scope="col" py={4}>{label}</Th>
                                 ))}
-                            </Tbody>
-                        </Table>
-                    </Center>
+                            </Tr>
+                        </Thead>
+                        <Tbody>
+                            {schedule.map(({ time, sessions }) => (
+                                <Tr key={time} _last={{ '& > *': { borderBottom: 0 } }}>
+                                    <Td as="th" scope="row" fontWeight="semibold" whiteSpace="nowrap" py={4}>
+                                        {time}
+                                    </Td>
+                                    {rooms.map(({ id }) => (
+                                        <Td key={id} py={4}>
+                                            {sessions[id] && <WorkshopLink workshop={sessions[id]} />}
+                                        </Td>
+                                    ))}
+                                </Tr>
+                            ))}
+                        </Tbody>
+                    </Table>
                 </Box>
 
-                <br/>
+                <Stack display={{ base: 'flex', lg: 'none' }} spacing={4}>
+                    {schedule.map(({ time, sessions }) => (
+                        <Box
+                            as="section"
+                            key={time}
+                            borderWidth={1}
+                            borderColor={borderColor}
+                            borderRadius="lg"
+                            overflow="hidden"
+                        >
+                            <Heading as="h2" size="sm" bg={headingBackground} px={4} py={3}>
+                                {time}
+                            </Heading>
+                            <UnorderedList styleType="none" m={0} px={4}>
+                                {rooms.filter(({ id }) => sessions[id]).map(({ id, label }) => (
+                                    <ListItem
+                                        key={id}
+                                        py={3}
+                                        borderBottomWidth={1}
+                                        borderColor={borderColor}
+                                        _last={{ borderBottomWidth: 0 }}
+                                    >
+                                        <WorkshopLink workshop={sessions[id]} />
+                                        <Text fontSize="sm" color={mutedColor}>{label}</Text>
+                                    </ListItem>
+                                ))}
+                            </UnorderedList>
+                        </Box>
+                    ))}
+                </Stack>
 
-                <SimpleGrid columns={[1, 2, 3]} gap={6}>
-                    <AnimatedBox delay={0.1}>
+                <Heading as="h2" size="md" mt={9} mb={4}>
+                    Workshop Details
+                </Heading>
+                <SimpleGrid columns={{ base: 1, sm: 2, lg: 3 }} gap={3}>
+                    {workshops.map(({ title, id, logo, photo }) => (
                         <WorkshopGridItem
-                            title="Java"
-                            id="java"
-                            src="images/workshops/java.png"
+                            key={id}
+                            id={id}
+                            title={title}
+                            src={photo ?? (logo && `/images/workshops/${logo}.png`)}
                         />
-                    </AnimatedBox>
-                    <AnimatedBox delay={0.1}>
-                        <WorkshopGridItem
-                            title="HTML"
-                            id="html"
-                            src="images/workshops/html.png"
-                        />
-                    </AnimatedBox>
-                    <AnimatedBox delay={0.15}>
-                        <WorkshopGridItem
-                            title="AI / ML"
-                            id="aiml"
-                            src="images/workshops/aiml.png"
-                        />
-                    </AnimatedBox>
-                    <AnimatedBox delay={0.15}>
-                        <WorkshopGridItem
-                            title="Python"
-                            id="python"
-                            src="images/workshops/python.png"
-                        />
-                    </AnimatedBox>
-                    <AnimatedBox delay={0.15}>
-                        <WorkshopGridItem
-                            title="Unity"
-                            id="unity"
-                            src="images/workshops/unity.png"
-                        />
-                    </AnimatedBox>
-                    <AnimatedBox delay={0.2}>
-                        <WorkshopGridItem
-                            title="Java Graphics"
-                            id="graphics"
-                            src="images/workshops/graphics.png"
-                        />
-                    </AnimatedBox>
-                    <AnimatedBox delay={0.25}>
-                        <WorkshopGridItem
-                            title="Finch Robots"
-                            id="finch"
-                            src="images/workshops/finch.png"
-                        />
-                    </AnimatedBox>
-                    <AnimatedBox delay={0.25}>
-                        <WorkshopGridItem
-                            title="Hardware"
-                            id="hardware"
-                            src="images/workshops/hardware.png"
-                        />
-                    </AnimatedBox>
-                    <AnimatedBox delay={0.3}>
-                        <WorkshopGridItem
-                            title="Engineering - Circuits"
-                            id="circuits"
-                            src="images/workshops/circuits.png"
-                        />
-                    </AnimatedBox>
-                    <AnimatedBox delay={0.3}>
-                        <WorkshopGridItem
-                            title="Engineering - Robots"
-                            id="robots"
-                            src="images/workshops/robots.png"
-                        />
-                    </AnimatedBox>
-                    <AnimatedBox delay={0.3}>
-                        <WorkshopGridItem
-                            title="JavaScript"
-                            id="javascript"
-                            src="images/workshops/javascript.png"
-                        />
-                    </AnimatedBox>
-                    <AnimatedBox delay={0.3}>
-                        <WorkshopGridItem
-                            title="AWS"
-                            id="aws"
-                            src="images/workshops/aws.png"
-                        />
-                    </AnimatedBox>
+                    ))}
                 </SimpleGrid>
             </Container>
         </Layout>

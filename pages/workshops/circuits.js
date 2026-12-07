@@ -1,18 +1,16 @@
 import {
     Container,
-    Badge,
 } from '@chakra-ui/react'
 import Layout from "../../components/layouts/article";
 import { Title } from '../../components/workshop'
 import Paragraph from '../../components/paragraph';
+import { workshopsById } from '../../lib/workshops'
 
 const EngineeringCircuits = () => {
     return (
-        <Layout title="Engineering Circuits">
+        <Layout title={workshopsById.circuits.title}>
             <Container>
-                <Title>
-                    Engineering Circuits <Badge>Daniel Santillan | Dallas Dsouza</Badge>
-                </Title>
+                <Title workshop={workshopsById.circuits} />
 
                 <Paragraph>
                     Engineering Circuits is a fascinating field that explores the fundamental principles of electrical and electronic circuits. This

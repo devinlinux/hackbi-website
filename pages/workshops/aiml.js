@@ -1,20 +1,18 @@
 import {
     Container,
-    Badge,
     List,
     ListItem,
 } from '@chakra-ui/react'
 import Layout from "../../components/layouts/article";
 import { Title, Meta } from '../../components/workshop'
 import Paragraph from '../../components/paragraph';
+import { workshopsById } from '../../lib/workshops'
 
 const AIML = () => {
     return (
-        <Layout title="AI/ML">
+        <Layout title={workshopsById.aiml.title}>
             <Container>
-                <Title>
-                    AI/ML <Badge>Daniel Santillan | Patrick Christmas</Badge>
-                </Title>
+                <Title workshop={workshopsById.aiml} />
 
                 <Paragraph>
                     AI (Artificial Intelligence) and ML (Machine Learning) are revolutionary fields that are reshaping technology and industries. AI refers
